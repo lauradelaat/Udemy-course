@@ -1,0 +1,42 @@
+const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
+
+const userSchema = new mongoose.Schema({
+	email: {
+		type: String,
+		unique: true,
+		required: true,
+	},
+	password: {
+		type: String,
+		required: true,
+	},
+});
+
+userSchema.pre("save", async function () {
+	if (!this.isModified("password")) {
+		return;
+	}
+
+	const salt = await bcrypt.genSalt(10);
+	this.password = await bcrypt.hash(this.password, salt);
+});
+
+userSchema.methods.comparePassword = function (candidatePassword) {
+	const user = this;
+	return new Promise((resolve, reject) => {
+		bcrypt.compare(candidatePassword, this.password, (err, isMatch) => {
+			if (err) {
+				return reject(err);
+			}
+
+			if (!isMatch) {
+				return reject(false);
+			}
+
+			resolve(true);
+		});
+	});
+};
+
+mongoose.model("User", userSchema);
