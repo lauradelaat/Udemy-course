@@ -1,10 +1,9 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import {
 	View,
 	Text,
 	StyleSheet,
 	FlatList,
-	Button,
 	TouchableOpacity,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -15,7 +14,12 @@ import { Context } from "../context/BlogContext";
 
 export default function IndexScreen() {
 	const navigation = useNavigation();
-	const { state, addBlogPost, deleteBlogPost } = useContext(Context);
+	const { state, addBlogPost, deleteBlogPost, getBlogPosts } =
+		useContext(Context);
+
+	useEffect(() => {
+		getBlogPosts();
+	}, []);
 
 	const renderBlogs = ({ item }) => {
 		return (
@@ -33,13 +37,7 @@ export default function IndexScreen() {
 		);
 	};
 
-	return (
-		<FlatList
-			data={state}
-			keyExtractor={(blogPost) => blogPost.title}
-			renderItem={renderBlogs}
-		/>
-	);
+	return <FlatList data={state} renderItem={renderBlogs} />;
 }
 
 IndexScreen.navgiation;

@@ -1,14 +1,5 @@
 import { useContext } from "react";
-import {
-	View,
-	Text,
-	StyleSheet,
-	FlatList,
-	Button,
-	TouchableOpacity,
-} from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Feather } from "@expo/vector-icons";
+import { View, Text } from "react-native";
 
 import { Context } from "../context/BlogContext";
 
@@ -24,5 +15,3 @@ export default function ShowScreen({ route }) {
 		</View>
 	);
 }
-
-const styles = StyleSheet.create({});

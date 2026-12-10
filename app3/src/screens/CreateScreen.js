@@ -10,10 +10,6 @@ export default function CreateScreen() {
 	const navigation = useNavigation();
 	const { addBlogPost } = useContext(Context);
 
-	const onSubmit = () => {
-		//addBlogPost(title, content, () => navigation.navigate("Index"));
-	};
-
 	return (
 		<BlogPostForm
 			onSubmit={(title, content) => {

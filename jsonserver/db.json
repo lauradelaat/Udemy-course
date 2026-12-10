@@ -1,0 +1,24 @@
+{
+  "blogposts": [
+    {
+      "id": 1,
+      "title": "api_post",
+      "content": "content for my post"
+    },
+    {
+      "title": "Test",
+      "content": "Jeo",
+      "id": 2
+    },
+    {
+      "title": "Hi laura",
+      "content": "Hi test",
+      "id": 3
+    },
+    {
+      "title": "T",
+      "content": "A",
+      "id": 4
+    }
+  ]
+}
